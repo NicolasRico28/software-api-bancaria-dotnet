@@ -16,6 +16,33 @@ API REST desarrollada como proyecto académico en equipo para gestionar usuarios
 
 Las entidades están en `Models` y los cambios de la base de datos en `Migrations`.
 
+## Modelo de datos
+
+```mermaid
+erDiagram
+    Users ||--o{ BankAccounts : tiene
+    AccountType ||--o{ BankAccounts : clasifica
+    Users ||--o{ Orders : realiza
+    Payments ||--o{ Orders : paga
+    PaymentMethodsTypes ||--o{ Payments : "medio de"
+    PaymentStates ||--o{ Payments : "estado de"
+    Users ||--o{ Products : publica
+    ProductCategories ||--o{ Products : agrupa
+    ProductsStates ||--o{ Products : "estado de"
+    Suppliers ||--o{ Products : suministra
+    TransactionTypes ||--o{ Products : "tipo de"
+    Products ||--o{ Comments : recibe
+    Products ||--o{ OrderDetails : "aparece en"
+    SuppliersStates ||--o{ Suppliers : "estado de"
+    TransactionTypes ||--o{ Transactions : clasifica
+    Permissions ||--o{ Users : "rol de"
+    UserStates ||--o{ Users : "estado de"
+    Permissions ||--o{ UserXPermission : asigna
+    UserStates ||--o{ UserXPermission : "ver nota"
+```
+
+**Pendiente de corregir:** `UserXPermission.UserId` está relacionado con `UserStates` en lugar de `Users`.
+
 ## Mi aporte
 
 Nicolás Rico: modelos de entidades, relaciones con llaves foráneas y configuración del contexto de base de datos (octubre de 2024). Se puede verificar en el historial de commits.
